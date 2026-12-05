@@ -1,0 +1,15 @@
+Transactions: 284,807  Fraud: 492  Normal: 284,315  Fraud share: 0.1727%
+Training LogReg (class_weight) ...
+Training LogReg (SMOTE) ...
+Training RandomForest (class_weight) ...
+Training XGBoost (scale_pos_weight) ...
+                      model               setting  threshold  precision  recall    f1    f2  pr_auc  TP   FP  FN
+      LogReg (class_weight)           default 0.5      0.500      0.064   0.909 0.120 0.251   0.758  90 1310   9
+      LogReg (class_weight) tuned (max F2 on val)      0.999      0.726   0.828 0.774 0.806   0.758  82   31  17
+             LogReg (SMOTE)           default 0.5      0.500      0.062   0.909 0.116 0.243   0.764  90 1364   9
+             LogReg (SMOTE) tuned (max F2 on val)      1.000      0.739   0.828 0.781 0.809   0.764  82   29  17
+RandomForest (class_weight)           default 0.5      0.500      0.963   0.788 0.867 0.818   0.873  78    3  21
+RandomForest (class_weight) tuned (max F2 on val)      0.103      0.741   0.869 0.800 0.840   0.873  86   30  13
+ XGBoost (scale_pos_weight)           default 0.5      0.500      0.931   0.818 0.871 0.839   0.865  81    6  18
+ XGBoost (scale_pos_weight) tuned (max F2 on val)      0.107      0.830   0.838 0.834 0.837   0.865  83   17  16
+Saved results to results/
