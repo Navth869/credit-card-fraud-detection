@@ -38,6 +38,19 @@ If you'd rather use the Kaggle download, put `creditcard.csv` in `data/` yoursel
 | XGBoost | 0.5 | 0.931 | 0.818 | 0.871 | 0.839 | 0.865 | 81 | 6 | 18 |
 | XGBoost | **0.107** (tuned) | 0.830 | 0.838 | 0.834 | 0.837 | 0.865 | 83 | 17 | 16 |
 
+### Random Forest vs XGBoost: threshold tuning
+
+| | Random Forest | XGBoost |
+|---|---|---|
+| Tuned threshold | 0.103 | 0.107 |
+| Recall (0.5 → tuned) | 0.788 → **0.869** | 0.818 → 0.838 |
+| Precision (0.5 → tuned) | 0.963 → 0.741 | 0.931 → **0.830** |
+| F2 (0.5 → tuned) | 0.818 → **0.840** | 0.839 → 0.837 |
+| Extra frauds caught | +8 | +2 |
+| Extra false alarms | +27 | +11 |
+
+Both models end up with a threshold of about 0.1. Random Forest gains much more from tuning: it catches the most fraud of any model (86.9% recall) and has the best F2. XGBoost moves less. It starts with higher recall, keeps better precision after tuning (17 false alarms vs 30), and its F2 stays flat. Pick Random Forest if missed fraud is the main cost, or XGBoost if analysts' time on false alarms matters more.
+
 ![PR curves](results/pr_curves.png)
 ![Threshold trade-off](results/threshold_tradeoff.png)
 
